@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "autopicross",
+  "version": "1.0",
+  "description": "Automatically solves nonograms.",
+
+
+ "permissions": [
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "*://picrossmultiplayer.de/*"
+  ],
+
+  "background": {
+    "scripts": ["listener.js"]
+  },
+
+  "icons": {
+    "48": "icons/thumbnail.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "autopicross@example.com",
+
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+  }
+  },
+
+
+  "content_scripts": [
+    {
+      "matches": ["*://picrossmultiplayer.de/*"],
+      "js": ["autopicross.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
