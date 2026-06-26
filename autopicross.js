@@ -11,10 +11,30 @@ function solvePicross() {
 
 function readPicross() {
     // this is the div that holds the table of the main board
-    tableHolder = document.getElementsByClassName("flex flex-col items-center gap-4")  
-    holderHtml = tableHolder[0].innerHTML
+    const tableHolder = document.getElementsByClassName("flex flex-col items-center gap-4")  
+    const table = tableHolder[0].querySelector("table")
+    
+    console.log(readTableTop(table))
 
-    console.log(holderHtml)
+}
+
+function readTableTop(table) {
+    clues = Array.from(table.tHead.rows)[0].getElementsByClassName("flex flex-col justify-end items-center h-full gap-1")
+    
+    vertClues = []
+    Array.from(clues).forEach(element => {
+        numberBlocks = element.getElementsByClassName("text-sm block ")
+        columnClues = []
+        Array.from(numberBlocks).forEach(block => {
+            columnClues.push(parseInt(block.textContent))
+        })
+        vertClues.push(columnClues)
+    });
+    return vertClues
+}
+
+function readTableBody() {
+
 }
 
 function findSolution() {
